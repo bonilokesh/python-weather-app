@@ -15,6 +15,19 @@
                 <div class="background">
                     <img src="/static/assets/weather-home-background.jpg" alt="" class="desktop-background">
                 </div>
+                {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %}
+                    {% for category, message in messages %}
+                    <div class="alert-{{ category }}">
+                        {{ message }}
+                    </div>
+                    {% endfor %}
+                {% endif %}
+                {% endwith %}
+
+                <form action="/" method="POST">
+                ...
+                </form>
                 <div class="search-bar"> 
                     <img class="search-icon" src="/static/assets/search.png" alt="">
                     <form class="search" action="" autocomplete="off" method="post">
